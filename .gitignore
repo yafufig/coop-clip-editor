@@ -4,3 +4,12 @@ __pycache__/
 review/*key*
 review/private/
 platform/run-state*
+# Source-hosted audio and participant-built map imagery stay in the local research package.
+field/speech/media/
+field/speech/boards/
+field/speech/captions/
+field/speech/windows*.jsonl
+field/speech/labels/
+field/speech/train.jsonl
+field/speech/holdout.jsonl
+field/speech/examples/
