@@ -1,0 +1,42 @@
+[
+  {
+    "source_id": "ru-lsr-shadows",
+    "path": "field/speech/media/ru-lsr-shadows.mp4",
+    "group": "reload-lsr",
+    "origin_ms": 90000,
+    "origin_url": "https://peertube.luanti.ru/videos/watch/4d5db210-6e8a-4c0a-beec-da120c5be779",
+    "split": "train"
+  },
+  {
+    "source_id": "ru-lsr-ship",
+    "path": "field/speech/media/ru-lsr-ship.mp4",
+    "group": "reload-lsr",
+    "origin_ms": 90000,
+    "origin_url": "https://peertube.luanti.ru/videos/watch/d3e09f6b-28e8-492f-86f8-110b56b3f46f",
+    "split": "train"
+  },
+  {
+    "source_id": "ru-lsr-kart",
+    "path": "field/speech/media/ru-lsr-kart.mp4",
+    "group": "reload-lsr",
+    "origin_ms": 90000,
+    "origin_url": "https://peertube.luanti.ru/videos/watch/1541a5f2-bac2-4e93-a9dd-aeae64f618bf",
+    "split": "train"
+  },
+  {
+    "source_id": "ru-lsr-titanic",
+    "path": "field/speech/media/ru-lsr-titanic.mp4",
+    "group": "reload-lsr",
+    "origin_ms": 90000,
+    "origin_url": "https://peertube.luanti.ru/videos/watch/3c447e14-0f26-4848-9f31-0e559f403091",
+    "split": "train"
+  },
+  {
+    "source_id": "ru-xon-fedi",
+    "path": "field/speech/media/ru-xon-fedi.mp4",
+    "group": "drq-xonotic",
+    "origin_ms": 1800000,
+    "origin_url": "https://xxivproduction.video/videos/watch/123dd720-c997-4eb9-9b3e-237b3bd9ba3f",
+    "split": "external"
+  }
+]

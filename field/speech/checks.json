@@ -1,0 +1,62 @@
+{
+  "ru-lsr-shadows": {
+    "windows": 7,
+    "with_text": 7,
+    "recognised_segments": 129,
+    "word_tokens": 637,
+    "language_probe": {
+      "language": "ru",
+      "probability": 0.99352,
+      "sample_local_start_sec": 15,
+      "sample_duration_sec": 30
+    }
+  },
+  "ru-lsr-ship": {
+    "windows": 7,
+    "with_text": 7,
+    "recognised_segments": 101,
+    "word_tokens": 393,
+    "language_probe": {
+      "language": "ru",
+      "probability": 0.990899,
+      "sample_local_start_sec": 15,
+      "sample_duration_sec": 30
+    }
+  },
+  "ru-lsr-kart": {
+    "windows": 7,
+    "with_text": 7,
+    "recognised_segments": 121,
+    "word_tokens": 452,
+    "language_probe": {
+      "language": "ru",
+      "probability": 0.760715,
+      "sample_local_start_sec": 15,
+      "sample_duration_sec": 30
+    }
+  },
+  "ru-lsr-titanic": {
+    "windows": 7,
+    "with_text": 7,
+    "recognised_segments": 130,
+    "word_tokens": 528,
+    "language_probe": {
+      "language": "ru",
+      "probability": 0.989501,
+      "sample_local_start_sec": 15,
+      "sample_duration_sec": 30
+    }
+  },
+  "ru-xon-fedi": {
+    "windows": 3,
+    "with_text": 3,
+    "recognised_segments": 62,
+    "word_tokens": 274,
+    "language_probe": {
+      "language": "ru",
+      "probability": 0.99124,
+      "sample_local_start_sec": 15,
+      "sample_duration_sec": 30
+    }
+  }
+}

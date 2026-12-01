@@ -4,6 +4,10 @@
 
 A Russian-speaking co-op editor gets up to three 15–30 second clips per recording. Each proposed cut should establish the players' intention and show the outcome. The demo plays actual exported cuts, shows the surrounding window and supports blind ratings. Playback requires no API key.
 
+## Real multiplayer recordings
+
+The field dataset adds 31 minutes of original Russian multiplayer audio, timed captions, 31 non-overlapping windows and 10 machine-proposed cuts. The public review sheet links to exact source timestamps. [Field dataset and blind-review sheet](field/README.md)
+
 ## What was measured
 
 The pilot contains 28 scripted episodes across three rendered sessions (28 minutes). Each session belongs wholly to train, development or test. Six sampled frames and timestamped Russian dialogue are provided for each of 53 overlapping windows. The test session contains 15 candidate windows and eight non-overlapping, scenario-labelled windows. Four of the eight have a positive reference. Game mechanics recur across sessions. This small, controlled benchmark does not establish performance on real creator streams or audience retention.

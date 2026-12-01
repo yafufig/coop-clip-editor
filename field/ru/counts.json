@@ -1,0 +1,31 @@
+{
+  "sources": 5,
+  "windows": 31,
+  "ready": 10,
+  "verdicts": {
+    "reject": 21,
+    "ready": 10
+  },
+  "by_source": {
+    "ru-lsr-shadows": {
+      "ready": 5,
+      "reject": 2
+    },
+    "ru-lsr-ship": {
+      "reject": 7
+    },
+    "ru-lsr-kart": {
+      "reject": 3,
+      "ready": 4
+    },
+    "ru-lsr-titanic": {
+      "reject": 6,
+      "ready": 1
+    },
+    "ru-xon-fedi": {
+      "reject": 3
+    }
+  },
+  "train": 28,
+  "holdout": 3
+}

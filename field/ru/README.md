@@ -19,3 +19,5 @@ To reconstruct a local excerpt from the official PeerTube rendition, run the com
 ```sh
 python3 field/ru/fetch_excerpt.py ru-lsr-ship /tmp/ru-lsr-ship.mp4
 ```
+
+Each local excerpt was verified to have an H.264 video stream, an AAC audio stream, and the requested duration to within 100 ms. The SHA-256 values identify the files used for this collection. A fresh transcode can produce different bytes even for the same source interval.

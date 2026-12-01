@@ -13,3 +13,6 @@ field/speech/labels/
 field/speech/train.jsonl
 field/speech/holdout.jsonl
 field/speech/examples/
+field/speech/pilot-20.jsonl
+field/speech/adapt-state*.json
+field/speech/adapted*.jsonl

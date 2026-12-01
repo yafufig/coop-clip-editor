@@ -16,12 +16,16 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-credits",type=int,help="Launch if the quoted total fits this account budget")
     parser.add_argument("--state",type=Path,default=HERE/"run-state.json")
+    parser.add_argument("--input", type=Path, default=HERE/"original.jsonl", help="20-row source pilot")
+    parser.add_argument("--output", type=Path, default=HERE/"export.jsonl", help="Adapted JSONL destination")
     args=parser.parse_args()
     if not os.getenv("ADAPTION_API_KEY"):
         parser.error("Configure ADAPTION_API_KEY in the process environment")
     from adaption import Adaption
     client=Adaption(max_retries=0)
-    original=HERE/"original.jsonl"
+    original=args.input
+    if len(original.read_text().splitlines()) != 20:
+        parser.error("--input must have 20 JSONL rows for this pilot")
     digest=hashlib.sha256(original.read_bytes()).hexdigest()
     state=json.loads(args.state.read_text()) if args.state.exists() else {"input_sha256":digest}
     if state["input_sha256"]!=digest:
@@ -59,12 +63,12 @@ def main():
     result=client.datasets.wait_for_completion(dataset,timeout=3600)
     if result.status!="succeeded":
         raise RuntimeError(str(result.status))
-    tmp=HERE/"export.partial"
+    tmp=args.output.with_suffix(".partial")
     client.datasets.download(dataset,file_format="jsonl").write_to_file(tmp)
     lines=tmp.read_text().splitlines()
     if not lines or not all(isinstance(json.loads(s),dict) for s in lines):
         raise ValueError("Export contains no JSONL records")
-    tmp.replace(HERE/"export.jsonl")
+    tmp.replace(args.output)
     print(f"Exported {len(lines)} rows")
 if __name__=="__main__":
     main()

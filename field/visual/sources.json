@@ -1,0 +1,58 @@
+[
+  {
+    "source_id": "fez",
+    "group": "fez",
+    "path": "field/visual/media/fez.mp4",
+    "split": "external",
+    "title": "FEZ trial gameplay HD.webm",
+    "author": "Polytron Corporation",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FEZ_trial_gameplay_HD.webm",
+    "source_video": "https://upload.wikimedia.org/wikipedia/commons/4/47/FEZ_trial_gameplay_HD.webm",
+    "media_sha256": "b029996705e9748b01e79e1abb9eb7e62b8b1ad02014a70987461a9ce48febd4",
+    "duration_seconds": 389.916667
+  },
+  {
+    "source_id": "guacamelee",
+    "group": "guacamelee",
+    "path": "field/visual/media/guacamelee.mp4",
+    "split": "external",
+    "title": "Guacamelee! STCE B-roll gameplay.webm",
+    "author": "DrinkBox Studios",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Guacamelee!_STCE_B-roll_gameplay.webm",
+    "source_video": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Guacamelee%21_STCE_B-roll_gameplay.webm",
+    "media_sha256": "b0a76b89b24b2798d609f30d8a00a2ef104f7e2d49ef72899e67ef9b048f4328",
+    "duration_seconds": 60.0
+  },
+  {
+    "source_id": "manifold-garden",
+    "group": "manifold-garden",
+    "path": "field/visual/media/manifold-garden.mp4",
+    "split": "external",
+    "title": "Manifold Garden B-roll.webm",
+    "author": "William Chyr of Manifold Garden",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Manifold_Garden_B-roll.webm",
+    "source_video": "https://upload.wikimedia.org/wikipedia/commons/3/32/Manifold_Garden_B-roll.webm",
+    "media_sha256": "5a849089f2c986b4e485d04d84fd1f45ea14c0e7974635d65b43145d9250bc20",
+    "duration_seconds": 209.583008
+  },
+  {
+    "source_id": "bobs-game",
+    "group": "bobs-game",
+    "path": "field/visual/media/bobs-game.mp4",
+    "split": "external",
+    "title": "Bob's game puzzle gameplay.webm",
+    "author": "Bobsgame",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bob%27s_game_puzzle_gameplay.webm",
+    "source_video": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Bob%27s_game_puzzle_gameplay.webm",
+    "media_sha256": "a2beab8a79d6f6907187b4ce68764283482569cbf173d5d669028c8fed8a93ed",
+    "duration_seconds": 167.583008
+  }
+]
