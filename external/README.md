@@ -1,0 +1,3 @@
+# External transfer sample
+
+The opening minute of *Devtest Minetest 5.6.1 Lava block 2023.01.04 - 20.27.35.01* is used to check decoding a recording outside the scripted game. The capture is by PantheraLeo1359531. The game is credited to Perttu Ahola and the Minetest Team. The excerpt is shortened, rescaled and transcoded to MP4 and distributed under the same CC BY-SA 3.0 license. It has no editorial or Russian speech labels and is excluded from all reported accuracy denominators. [Original file and author attribution](https://commons.wikimedia.org/wiki/File:Devtest_Minetest_5.6.1_Lava_block_2023.01.04_-_20.27.35.01.webm) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)

@@ -1,0 +1,26 @@
+[
+  {
+    "source_id": "synthetic_coop_01",
+    "path": "fixtures/synthetic_coop_01.mp4",
+    "group": "synthetic_coop_01",
+    "split": "train",
+    "captions": "fixtures/synthetic_coop_01.srt",
+    "origin": "original_scripted_synthetic"
+  },
+  {
+    "source_id": "synthetic_coop_02",
+    "path": "fixtures/synthetic_coop_02.mp4",
+    "group": "synthetic_coop_02",
+    "split": "dev",
+    "captions": "fixtures/synthetic_coop_02.srt",
+    "origin": "original_scripted_synthetic"
+  },
+  {
+    "source_id": "synthetic_coop_03",
+    "path": "fixtures/synthetic_coop_03.mp4",
+    "group": "synthetic_coop_03",
+    "split": "test",
+    "captions": "fixtures/synthetic_coop_03.srt",
+    "origin": "original_scripted_synthetic"
+  }
+]

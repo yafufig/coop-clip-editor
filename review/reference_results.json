@@ -1,0 +1,38 @@
+{
+  "subset": "test",
+  "annotation_origins": {
+    "scripted_fixture_labels": 8
+  },
+  "labeled_windows": 8,
+  "labeled_sources": 1,
+  "reference_ready": 4,
+  "methods": {
+    "loudness": {
+      "prediction_counts": {
+        "ready": 8,
+        "correct": 4,
+        "tp": 4,
+        "fp": 4
+      },
+      "verdict_accuracy": 0.5,
+      "ready_f1": 0.6666666666666666,
+      "joint_ready_count": 4,
+      "mean_iou_on_joint_ready": 0.52,
+      "mean_abs_payoff_error_ms_on_joint_ready": 1000
+    },
+    "base-vlm": {
+      "prediction_counts": {
+        "ready": 2,
+        "correct": 6,
+        "tp": 2,
+        "reject": 6,
+        "fn": 2
+      },
+      "verdict_accuracy": 0.75,
+      "ready_f1": 0.6666666666666666,
+      "joint_ready_count": 2,
+      "mean_iou_on_joint_ready": 0.7564444444444445,
+      "mean_abs_payoff_error_ms_on_joint_ready": 400
+    }
+  }
+}

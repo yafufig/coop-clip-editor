@@ -1,0 +1,15 @@
+{
+  "split": "dev",
+  "windows": 8,
+  "paired_correct_positive_support": 3,
+  "seconds": {
+    "invalid": 0,
+    "correct_verdict": 7,
+    "mean_boundary_error_seconds_on_paired_positives": 2.1666666666666665
+  },
+  "tokens": {
+    "invalid": 0,
+    "correct_verdict": 7,
+    "mean_boundary_error_seconds_on_paired_positives": 2.3333333333333335
+  }
+}
