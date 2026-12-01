@@ -9,6 +9,8 @@
 
 [Слепой лист для монтажёра](ru/blind-windows.csv) показывает каждую минуту целиком. В личной копии листа поставьте `ready` или `reject`. Для `ready` укажите начало, момент развязки и конец в секундах от начала минуты. Длительность клипа 15–30 секунд. Например, первый кадр должен объяснить, что делают игроки, а последний — показать, что из этого вышло. Второй монтажёр заполняет свою копию независимо. После самостоятельного просмотра можно открыть [предложения модели с таймкодами оригинала](ru/review-queue.csv) и [сводку по источникам](ru/counts.json).
 
+Мультимодальный пилот Adaptive Data завершён. Сервис предложил клипы в 17 окнах из 20. [Парное сравнение с исходной разметкой](ru/adaption.md)
+
 ## Что есть в локальном архиве
 
 - В `field/speech/train.jsonl` и `field/speech/holdout.jsonl` каждый пример содержит шесть кадров в одном JPEG, русскую расшифровку с таймкодами, вопрос, ответ модели и ссылку на источник. Координаты в ответе отсчитываются в миллисекундах от начала окна. Для положительного ответа указаны подводка, развязка и конец.
@@ -26,10 +28,11 @@ python3 field/label.py field/speech/sources.json field/speech/windows.jsonl fiel
 python3 field/package.py
 ```
 
-Команда ниже загружает локальный пилот и запрашивает смету при настроенном SDK и ключе Adaption. Файл состояния отделён от первого, постановочного эксперимента. Файл результата появится после отдельного запуска с бюджетом и успешного завершения Adaptive Data.
+Для загрузки в Adaption нужны пакеты `adaption` и `pyarrow`. Скрипт переводит JPEG из текстового поля в двоичную колонку Parquet и сверяет байты с оригиналом. Первый вызов `adapt.py` запрашивает смету. Добавление `--max-credits 10` к той же команде разрешает один запуск в пределах 10 кредитов. Сохраните тот же файл состояния при повторном обращении.
 
 ```sh
-python3 platform/adapt.py --input field/speech/pilot-20.jsonl --state field/speech/adapt-state.json --output field/speech/adapted.jsonl
+python3 platform/image_parquet.py field/speech/pilot-20.jsonl field/speech/coop-clips-20.parquet
+python3 platform/adapt.py --input field/speech/coop-clips-20.parquet --state field/speech/adapt-state-parquet.json --output field/speech/adapted.jsonl
 ```
 
 ## Другие источники

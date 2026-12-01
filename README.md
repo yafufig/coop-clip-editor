@@ -29,7 +29,7 @@ The human endpoint counts picks accepted without timing edits out of three slots
 
 [Original 20-row multimodal upload](platform/original.jsonl) · [Source videos and attribution](sources.md) · [External Minetest excerpt](external/README.md)
 
-The upload includes 12 train and 8 development windows with Russian instructions, six-frame JPEG boards, expected completions and stable IDs. The eight held-out episodes are excluded. Fixture references are programmed event times, and the two voices are synthesized. This pilot is below the project's 1,200-row threshold for matched LoRA training. No LoRA is reported. The web import form was verified, but a subsequent network timeout blocked upload. An adapted export and before/after scores are pending. This page is a working research release.
+The upload includes 12 train and 8 development windows with Russian instructions, six-frame JPEG boards, expected completions and stable IDs. The eight held-out episodes are excluded. Fixture references are programmed event times, and the two voices are synthesized. This pilot is below the project's 1,200-row threshold for matched LoRA training. No LoRA is reported. The separate real-speech pilot completed Adaptive Data on 20 windows. Positive decisions increased from 10 to 17. All ten previously positive windows retained the original proposed payoff, with edited cut boundaries. [Paired results and run receipt](field/ru/adaption.md) This page is a working research release.
 
 ## Reproduce
 

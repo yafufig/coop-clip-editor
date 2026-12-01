@@ -16,3 +16,4 @@ field/speech/examples/
 field/speech/pilot-20.jsonl
 field/speech/adapt-state*.json
 field/speech/adapted*.jsonl
+field/speech/*.parquet

@@ -1,12 +1,13 @@
 {
   "pilot_rows": 20,
-  "adaption_upload_confirmed": false,
-  "adaptation_run_id": null,
-  "export_received": false,
-  "actual_credit_quote": null,
-  "adaption_jobs_launched_by_this_project": 0,
+  "adaption_upload_confirmed": true,
+  "adaptation_run_id": "dataset-03647e80-02b5-489a-881b-4627527e7940-1796162407591",
+  "export_received": true,
+  "actual_credit_quote": 10.0,
+  "adaption_jobs_launched_by_this_project": 1,
   "lora_runs": [],
   "training_gate_valid_paired_rows": 1200,
   "independent_editor_votes_received": 0,
-  "challenge_submitted": false
+  "challenge_submitted": false,
+  "pilot_dataset": "field/speech/pilot-20.jsonl (real Luanti audio)"
 }

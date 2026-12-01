@@ -1,0 +1,28 @@
+{
+  "input": "Luanti 20 balanced train windows",
+  "quote_credits": 10.0,
+  "dataset_id": "60ee8408-508b-4721-b00b-dcb79516bfbb",
+  "run_id": "dataset-03647e80-02b5-489a-881b-4627527e7940-1796162407591",
+  "status": "succeeded",
+  "row_count": 20,
+  "progress": {
+    "percent": 100,
+    "processed_rows": 20,
+    "total_rows": 20
+  },
+  "evaluation": "succeeded",
+  "quality": {
+    "grade_before": "B",
+    "grade_after": "B",
+    "score_before": 8.0,
+    "score_after": 8.4,
+    "percentile_after": 19.2,
+    "improvement_percent": 5.0
+  },
+  "sha256": {
+    "pilot-20.jsonl": "dfdc9c38ec2037b84128e51164aee441ccc16d1b7ac19f3c68043ea02ac29b1d",
+    "coop-clips-20.parquet": "d7aa96ff40fa0e139f6ae796179ac7f71ba441f31248843ba56d64d249da45bb",
+    "adapted.jsonl": "6c486ee47e19577a7fc40e2f6f0ea37b0b3581626536c3dae404c4b707f256d1",
+    "adapted-import.jsonl": "c91d51b98302710a8a0b28e60bcfdc455e148c51a5f839f5896871c2ba65df5f"
+  }
+}

@@ -16,7 +16,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-credits",type=int,help="Launch if the quoted total fits this account budget")
     parser.add_argument("--state",type=Path,default=HERE/"run-state.json")
-    parser.add_argument("--input", type=Path, default=HERE/"original.jsonl", help="20-row source pilot")
+    parser.add_argument("--input", type=Path, default=HERE/"original.jsonl", help="20-row JSONL or Parquet source pilot")
     parser.add_argument("--output", type=Path, default=HERE/"export.jsonl", help="Adapted JSONL destination")
     args=parser.parse_args()
     if not os.getenv("ADAPTION_API_KEY"):
@@ -24,8 +24,13 @@ def main():
     from adaption import Adaption
     client=Adaption(max_retries=0)
     original=args.input
-    if len(original.read_text().splitlines()) != 20:
-        parser.error("--input must have 20 JSONL rows for this pilot")
+    if original.suffix == ".parquet":
+        import pyarrow.parquet as pq
+        input_rows = pq.read_metadata(original).num_rows
+    else:
+        input_rows = len(original.read_text().splitlines())
+    if input_rows != 20:
+        parser.error("--input must have 20 rows for this pilot")
     digest=hashlib.sha256(original.read_bytes()).hexdigest()
     state=json.loads(args.state.read_text()) if args.state.exists() else {"input_sha256":digest}
     if state["input_sha256"]!=digest:
