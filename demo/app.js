@@ -29,16 +29,24 @@ function time(ms) {
 }
 
 function methodName(method) {
-  return method.replaceAll("-", " ").replaceAll("_", " ");
+  const names = { "base-vlm": "GPT-6.1 Terra", loudness: "Loudness peak", qwen: "Qwen3.5-4B" };
+  return names[method] || method.replaceAll("-", " ").replaceAll("_", " ");
 }
 
-function player(url, description) {
+function player(url, description, captions = []) {
   const video = node("video");
   video.src = url;
   video.controls = true;
   video.preload = "metadata";
   video.playsInline = true;
   video.setAttribute("aria-label", description);
+  for (const [lang, label] of [["en","English"], ["ru","Русский"]]) {
+    const lines = captions.filter(line => line[lang]);
+    if (lines.length === 0) continue;
+    const track = video.addTextTrack("captions", label, lang);
+    for (const line of lines) track.addCue(new VTTCue(line.start/1000, line.end/1000, line[lang]));
+    track.mode = lang === "en" ? "showing" : "disabled";
+  }
   video.addEventListener("error", () => {
     const message = node("p", "placeholder", "This video could not be played.");
     video.replaceWith(message);
@@ -158,7 +166,7 @@ function renderSource(window) {
   sourceVideo = undefined;
 
   if (window.context) {
-    sourceVideo = player(window.context, "Original source window");
+    sourceVideo = player(window.context, "Original source window", window.captions);
     if (window.board) sourceVideo.poster = window.board;
     area.replaceChildren(sourceVideo);
   } else if (window.board) {
@@ -226,7 +234,7 @@ function renderCut(group) {
   if (entry.verdict === "ready") {
     cut.append(node("p", "clip-time", `${time(entry.start_ms)}–${time(entry.end_ms)} in source`));
     if (entry.clip) {
-      cut.append(player(entry.clip, `${label} video`));
+      cut.append(player(entry.clip, `${label} video`, entry.captions));
     } else {
       cut.append(node("p", "placeholder", "Clip video unavailable in this bundle."));
     }
@@ -292,6 +300,11 @@ function initialize() {
     document.querySelectorAll(".scope a").forEach((link) => { link.hidden = true; });
   }
   byId("scope").textContent = `${data.selection} from scripted Russian co-op sessions. Each method nominates up to three clips per source.`;
+  if (!blindSession && data.walkthrough) {
+    const link = node("a", "", "Watch both cuts back to back");
+    link.href = data.walkthrough;
+    byId("scope").append(document.createTextNode(" "), link);
+  }
   picker.addEventListener("change", () => {
     current = data.windows.find((window) => window.id === picker.value);
     renderSource(current);

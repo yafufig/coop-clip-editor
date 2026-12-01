@@ -106,6 +106,13 @@ def normalize_transcript(transcript, start, end):
     return rows
 
 
+def captions(lines, start, end, english):
+    return [{"start": line["start_ms"] - start, "end": line["end_ms"] - start,
+             "ru": line["text"], "en": english.get(line["text"])}
+            for line in lines if line["start_ms"] is not None
+            and start <= line["start_ms"] < line["end_ms"] <= end]
+
+
 def parse_entry(method, row, start, end, source, media, skip_media):
     if row is None:
         return {
@@ -199,6 +206,7 @@ def build(root, methods, window_ids, limit, skip_media):
     selected, selection, nominations = select_windows(windows, sources, runs, window_ids, limit)
 
     payload = {"selection": selection, "methods": list(runs), "windows": []}
+    english = json.loads((ROOT / "demo/english.json").read_text(encoding="utf-8"))
     for window in selected:
         key = window["window_id"]
         source_id = window["source_id"]
@@ -211,7 +219,10 @@ def build(root, methods, window_ids, limit, skip_media):
             parse_entry(method, run.get(key), start, end, source, media, skip_media)
             for method, run in runs.items()
         ]
+        lines = normalize_transcript(window.get("transcript"), start, end)
         for entry in entries:
+            if entry["clip"]:
+                entry["captions"] = captions(lines, entry["start_ms"], entry["end_ms"], english)
             entry["nominated"] = (entry["method"], key) in nominations
         payload["windows"].append({
             "id": key,
@@ -220,10 +231,14 @@ def build(root, methods, window_ids, limit, skip_media):
             "end_ms": end,
             "context": render_segment(source, media, start, end) if source and not skip_media else None,
             "board": copy_board(root, media, window.get("board", window.get("board_path"))),
-            "transcript": normalize_transcript(window.get("transcript"), start, end),
+            "transcript": lines,
+            "captions": captions(lines, start, end, english),
             "entries": entries,
         })
 
+    if any({"loudness","base-vlm"} <= {e["method"] for e in w["entries"] if e["clip"]}
+           for w in payload["windows"]):
+        payload["walkthrough"] = "walkthrough.mp4"
     if output != ROOT / "demo":
         for asset in FRONTEND:
             shutil.copyfile(ROOT / "demo" / asset, output / asset)
@@ -251,6 +266,56 @@ def build(root, methods, window_ids, limit, skip_media):
     return output, payload
 
 
+def build_walkthrough(output, payload):
+    """Show both complete cuts from the first shared example with readable English subtitles."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    pair = ("loudness", "base-vlm")
+    for row in payload["windows"]:
+        entries = {entry["method"]: entry for entry in row["entries"] if entry["clip"]}
+        if all(method in entries for method in pair):
+            break
+    else:
+        return
+    with tempfile.TemporaryDirectory() as working:
+        folder = Path(working)
+        parts = []
+        for j, method in enumerate(pair, 1):
+            entry = entries[method]
+            inputs = ["-i", str(output / entry["clip"])]
+            base = "[0:v]scale=720:404,pad=720:540:0:58:color=0x161020"
+            times = f'{entry["start_ms"]/1000:g} – {entry["end_ms"]/1000:g} s'
+            name = "Loudness peak" if method == "loudness" else "Prompt-only VLM"
+            layers = [(f"{j} / 2     {name}     |     {times} in the source", 0, None)]
+            for line in entry.get("captions", []):
+                if line["en"]:
+                    layers.append((line["en"], line["start"]/1000, line["end"]/1000))
+            filters = [base + "[frame0]"]
+            for layer, (text, start, end) in enumerate(layers):
+                pic = Image.new("RGBA", (720, 58), (22, 16, 32, 255))
+                draw = ImageDraw.Draw(pic)
+                try:
+                    font = ImageFont.truetype("DejaVuSans.ttf", 20 if layer == 0 else 17)
+                except OSError:
+                    font = ImageFont.load_default(size=20 if layer == 0 else 17)
+                draw.text((360, 28), text, fill="#e9d8fc", anchor="mm", font=font)
+                path = folder / f"{j}-{layer}.png"
+                pic.save(path)
+                inputs.extend(["-i", str(path)])
+                enabled = "" if end is None else f":enable='between(t,{start},{end})'"
+                y = 0 if layer == 0 else 469
+                filters.append(f"[frame{layer}][{layer+1}:v]overlay=0:{y}{enabled}[frame{layer+1}]")
+            part = folder / f"part{j}.mp4"
+            subprocess.run(["ffmpeg","-v","error","-nostdin","-y",*inputs,"-filter_complex",";".join(filters),
+                            "-map",f"[frame{len(layers)}]","-map","0:a:0?","-c:a","aac","-c:v","libx264",
+                            "-crf","23","-preset","veryfast","-pix_fmt","yuv420p",str(part)], check=True)
+            parts.append(part)
+        listing = folder / "parts.txt"
+        listing.write_text("".join(f"file '{p.name}'\n" for p in parts),encoding="utf-8")
+        subprocess.run(["ffmpeg","-v","error","-nostdin","-y","-f","concat","-safe","0","-i",str(listing),
+                        "-c","copy","-movflags","+faststart",str(output/"walkthrough.mp4")],check=True)
+
+
 def comma_list(value):
     return list(dict.fromkeys(item.strip() for item in value.split(",") if item.strip()))
 
@@ -270,6 +335,8 @@ def main():
         output, payload = build(args.root.resolve(), args.methods, args.window_ids, args.limit, args.skip_media)
     except (OSError, KeyError, ValueError) as error:
         parser.exit(1, f"Demo build failed: {error}\n")
+    if not args.skip_media:
+        build_walkthrough(output, payload)
     clip_count = sum(bool(entry["clip"]) for window in payload["windows"] for entry in window["entries"])
     print(f"{output / 'index.html'}  |  {len(payload['windows'])} examples  |  {clip_count} playable predictions")
 

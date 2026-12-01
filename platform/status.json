@@ -1,0 +1,12 @@
+{
+  "pilot_rows": 20,
+  "adaption_upload_confirmed": false,
+  "adaptation_run_id": null,
+  "export_received": false,
+  "actual_credit_quote": null,
+  "adaption_jobs_launched_by_this_project": 0,
+  "lora_runs": [],
+  "training_gate_valid_paired_rows": 1200,
+  "independent_editor_votes_received": 0,
+  "challenge_submitted": false
+}

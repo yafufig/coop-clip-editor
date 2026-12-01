@@ -86,3 +86,5 @@ summary { padding: 12px 15px; font-size: .88rem; font-weight: 680; }
 
 .scope a { color: var(--signal); }
 .nominated { color: var(--marker); font-size: .78rem; margin-block: 8px; }
+
+.editing-desk:has(.source[hidden]) { display: block; max-width: 760px; }
