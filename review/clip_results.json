@@ -1,0 +1,50 @@
+{
+  "k": 3,
+  "subset": "test",
+  "window_count": 15,
+  "source_count": 1,
+  "methods": {
+    "loudness": {
+      "prediction_counts": {
+        "ready": 15
+      },
+      "per_source": {
+        "synthetic_coop_03": {
+          "selected": 3,
+          "reviewed": 0,
+          "accepted": null
+        }
+      },
+      "valid_prediction_rate": 1.0,
+      "selected": 3,
+      "reviewed": 0,
+      "accepted": 0,
+      "review_complete": false,
+      "accepted_at_k": null,
+      "acceptance_per_top_k_slot": null,
+      "mean_accepted_per_source": null
+    },
+    "base-vlm": {
+      "prediction_counts": {
+        "ready": 2,
+        "reject": 13
+      },
+      "per_source": {
+        "synthetic_coop_03": {
+          "selected": 2,
+          "reviewed": 0,
+          "accepted": null
+        }
+      },
+      "valid_prediction_rate": 1.0,
+      "selected": 2,
+      "reviewed": 0,
+      "accepted": 0,
+      "review_complete": false,
+      "accepted_at_k": null,
+      "acceptance_per_top_k_slot": null,
+      "mean_accepted_per_source": null
+    }
+  },
+  "edit_reasons_unique_rejected_clips": {}
+}

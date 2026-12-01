@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try the cut | Clip Editor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="index.html" aria-label="Clip Editor home">
+        <span class="reel-mark" aria-hidden="true"><i></i><i></i></span>
+        Clip Editor
+      </a>
+      <button id="review-toggle" class="view-toggle" type="button" aria-pressed="false">
+        Blind review
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Try the cut.</h1>
+      <p>Watch the original moment. Compare where each method starts and ends its clip.</p>
+    </div>
+    <div id="empty" class="empty" hidden>
+      <h2>Comparison data is pending</h2>
+      <p>Load the prepared windows and prediction runs with <code>python3 demo.py</code>.</p>
+    </div>
+    <section id="workspace" aria-label="Clip comparison" hidden>
+      <div class="toolbar">
+        <div class="chooser">
+          <label for="window-picker">Source moment</label>
+          <select id="window-picker"></select>
+        </div>
+        <div class="review-actions">
+          <span id="review-count" aria-live="polite"></span>
+          <button id="export" class="button" type="button" disabled>Export ratings</button>
+        </div>
+      </div>
+
+      <div class="editing-desk">
+        <section class="source" aria-labelledby="source-title">
+          <div class="panel-top">
+            <h2 id="source-title">Source window</h2>
+            <span id="source-time" class="timecode"></span>
+          </div>
+          <div id="source-media" class="source-media"></div>
+          <div id="timeline" class="timeline" aria-label="Suggested cuts on the source timeline"></div>
+          <details id="transcript-shell">
+            <summary>Source transcript</summary>
+            <div id="transcript"></div>
+          </details>
+        </section>
+
+        <section class="comparison" aria-labelledby="compare-title">
+          <div class="panel-top">
+            <h2 id="compare-title">Suggested cuts</h2>
+            <span id="compare-count" class="muted"></span>
+          </div>
+          <p id="blind-help" class="help" hidden>Rate each cut, then export your decisions as a CSV.</p>
+          <div id="alternatives" class="alternatives"></div>
+        </section>
+      </div>
+      <footer class="scope"><p id="scope"></p><a href="review.html">Open anonymous review</a> · <a href="https://github.com/yafufig/coop-clip-editor">Dataset and results</a></footer>
+    </section>
+  </main>
+</body>
+</html>

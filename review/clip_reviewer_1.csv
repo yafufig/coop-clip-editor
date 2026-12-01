@@ -1,0 +1,6 @@
+blind_id,source_id,path,start_ms,end_ms,ready,notes
+414f003a71c5fbf498e5,synthetic_coop_03,fixtures/synthetic_coop_03.mp4,436750,466750,,
+2b68661ffda0a59b7b45,synthetic_coop_03,fixtures/synthetic_coop_03.mp4,130750,160750,,
+cad721d7a8732ad3354e,synthetic_coop_03,fixtures/synthetic_coop_03.mp4,255000,280000,,
+5a7e5c9a204751ba6fd9,synthetic_coop_03,fixtures/synthetic_coop_03.mp4,150000,180000,,
+b311b4fc129a25523507,synthetic_coop_03,fixtures/synthetic_coop_03.mp4,25000,40000,,
