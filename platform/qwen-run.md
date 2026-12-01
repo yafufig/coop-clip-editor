@@ -25,3 +25,10 @@ Only model output marked as ready with 15–30 seconds of valid local bounds can
 ## Held-out result
 
 Qwen rejected all 15 windows in the held-out eight-minute fixture (60 s windows, 30 s stride). All responses satisfied the output constraints. The eight non-overlapping windows with scripted labels contain four positives and four negatives, yielding four correct verdicts, zero recovered positives and zero recommended clips. There are no paired positive predictions on which to estimate boundary error for this stream. [Raw test outputs](qwen-test.jsonl)
+
+Across the full 53-window corpus every output was a valid rejection. On the eight labeled test windows, replacing the storyboard with a neutral image of identical dimensions changed zero verdicts. Both arms recovered 0 of 4 scripted positives. These counts describe the staged fixtures and the frozen prompt. [Paired result](qwen-ablation-results.json) · [Raw neutral outputs](qwen-neutral-test.jsonl)
+
+```sh
+python3 qwen.py --neutral --windows platform/qwen-ablation-windows.jsonl --out platform/qwen-neutral-test.jsonl
+python3 platform/qwen_ablation.py
+```
