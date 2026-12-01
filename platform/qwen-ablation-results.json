@@ -1,0 +1,18 @@
+{
+  "scope": "eight non-overlapping scripted test windows",
+  "n": 8,
+  "reference_positives": 4,
+  "real": {
+    "valid_outputs": 8,
+    "ready": 0,
+    "correct_verdicts": 4,
+    "positive_hits": 0
+  },
+  "neutral": {
+    "valid_outputs": 8,
+    "ready": 0,
+    "correct_verdicts": 4,
+    "positive_hits": 0
+  },
+  "changed_verdicts": 0
+}

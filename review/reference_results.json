@@ -33,6 +33,18 @@
       "joint_ready_count": 2,
       "mean_iou_on_joint_ready": 0.7564444444444445,
       "mean_abs_payoff_error_ms_on_joint_ready": 400
+    },
+    "qwen": {
+      "prediction_counts": {
+        "reject": 8,
+        "correct": 4,
+        "fn": 4
+      },
+      "verdict_accuracy": 0.5,
+      "ready_f1": 0.0,
+      "joint_ready_count": 0,
+      "mean_iou_on_joint_ready": null,
+      "mean_abs_payoff_error_ms_on_joint_ready": null
     }
   }
 }

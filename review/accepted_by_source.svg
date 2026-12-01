@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="160" viewBox="0 0 850 160" role="img">
+<title>Принятые слоты по записи и методу</title>
+<rect width="100%" height="100%" fill="#f3f5ef"/>
+<text x="24" y="35" font-family="system-ui,sans-serif" font-size="21" font-weight="650">Принятые слоты по записи и методу</text>
+<text x="24" y="74" font-size="13" font-family="system-ui,sans-serif">qwen · synthetic_coop_03</text>
+<rect x="285" y="55" width="470" height="25" rx="3" fill="#dbe4d9"/>
+<rect x="285" y="55" width="0" height="25" rx="3" fill="#2b6449"/>
+<text x="766" y="73" font-size="13" font-family="system-ui,sans-serif">0%</text>
+<text x="24" y="137" font-size="13" fill="#3b5145" font-family="system-ui,sans-serif">Каждая полная шкала соответствует 3 слотам</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "paired_windows": 8,
+  "changed_verdict": 2,
+  "real": {
+    "invalid": 0,
+    "correct": 6,
+    "ready": 2
+  },
+  "neutral": {
+    "invalid": 0,
+    "correct": 4,
+    "ready": 0
+  }
+}

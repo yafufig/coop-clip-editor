@@ -277,16 +277,36 @@ def build_walkthrough(output, payload):
             break
     else:
         return
+    entries = {entry["method"]: entry for entry in row["entries"]}
+    methods = [*pair, *(["qwen"] if "qwen" in entries else [])]
     with tempfile.TemporaryDirectory() as working:
         folder = Path(working)
         parts = []
-        for j, method in enumerate(pair, 1):
+        for j, method in enumerate(methods, 1):
             entry = entries[method]
+            name = {"loudness":"Loudness peak", "base-vlm":"GPT-6.1 Terra", "qwen":"Qwen3.5-4B"}[method]
+            if not entry["clip"]:
+                screen = Image.new("RGB", (720,540), "#161020")
+                draw = ImageDraw.Draw(screen)
+                header = ImageFont.load_default(size=34)
+                small = ImageFont.load_default(size=19)
+                draw.text((40,180), f"{j} / {len(methods)}    {name}", font=header, fill="#e9d8fc")
+                status = {"reject":"The model declined to propose a cut.",
+                          "invalid":"The output did not contain valid boundaries.",
+                          "missing":"No output was available for this window."}
+                draw.text((40,245),status.get(entry["verdict"],"Clip unavailable."), font=small,fill="white")
+                card = folder / "status.png"
+                screen.save(card)
+                part = folder / f"part{j}.mp4"
+                subprocess.run(["ffmpeg","-v","error","-nostdin","-y","-loop","1","-framerate","10",
+                                "-i",str(card),"-f","lavfi","-i","anullsrc=r=44100:cl=mono","-t","3",
+                                "-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",str(part)],check=True)
+                parts.append(part)
+                continue
             inputs = ["-i", str(output / entry["clip"])]
             base = "[0:v]scale=720:404,pad=720:540:0:58:color=0x161020"
             times = f'{entry["start_ms"]/1000:g} – {entry["end_ms"]/1000:g} s'
-            name = "Loudness peak" if method == "loudness" else "Prompt-only VLM"
-            layers = [(f"{j} / 2     {name}     |     {times} in the source", 0, None)]
+            layers = [(f"{j} / {len(methods)}    {name}     |    {times}    |    Scripted co-op", 0, None)]
             for line in entry.get("captions", []):
                 if line["en"]:
                     layers.append((line["en"], line["start"]/1000, line["end"]/1000))
@@ -307,7 +327,7 @@ def build_walkthrough(output, payload):
                 filters.append(f"[frame{layer}][{layer+1}:v]overlay=0:{y}{enabled}[frame{layer+1}]")
             part = folder / f"part{j}.mp4"
             subprocess.run(["ffmpeg","-v","error","-nostdin","-y",*inputs,"-filter_complex",";".join(filters),
-                            "-map",f"[frame{len(layers)}]","-map","0:a:0?","-c:a","aac","-c:v","libx264",
+                            "-map",f"[frame{len(layers)}]","-map","0:a:0?","-c:a","aac","-ar","44100","-ac","1","-r","10","-c:v","libx264",
                             "-crf","23","-preset","veryfast","-pix_fmt","yuv420p",str(part)], check=True)
             parts.append(part)
         listing = folder / "parts.txt"

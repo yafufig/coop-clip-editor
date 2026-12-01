@@ -2,7 +2,8 @@
 
 const data = globalThis.DEMO_DATA || { windows: [], methods: [], selection: "" };
 const byId = (id) => document.getElementById(id);
-const storageKey = "clip-editor-blind-reviews-v1";
+const reviewer = new URLSearchParams(location.search).get("r") || "local";
+const storageKey = "clip-editor-blind-reviews-v2-" + reviewer;
 const ratings = [
   ["ready", "Ready as cut"],
   ["recut", "Needs a recut"],
@@ -10,7 +11,16 @@ const ratings = [
 ];
 const blindSession = data.anonymous === true || new URLSearchParams(location.search).has("blind");
 let blind = blindSession;
-let current = data.windows[0];
+let reviewSeed = String(Math.random());
+try {
+  const key = storageKey + "-order";
+  reviewSeed = sessionStorage.getItem(key) || reviewSeed;
+  sessionStorage.setItem(key, reviewSeed);
+} catch { /* Offline browser storage is optional. */ }
+const orderedWindows = blindSession
+  ? [...data.windows].sort((a,b) => hash(reviewSeed + a.id) - hash(reviewSeed + b.id))
+  : data.windows;
+let current = orderedWindows[0];
 let sourceVideo;
 
 function node(tag, name, text) {
@@ -89,7 +99,7 @@ function blindChoices(window) {
     groups.get(key).methods.push(entry);
   }
   return [...groups.values()]
-    .sort((left, right) => hash(window.id + left.key) - hash(window.id + right.key))
+    .sort((left, right) => hash(reviewSeed + window.id + left.key) - hash(reviewSeed + window.id + right.key))
     .map((group, index) => ({ ...group, label: `Clip ${String.fromCharCode(65 + index)}` }));
 }
 
@@ -232,7 +242,7 @@ function renderCut(group) {
   cut.append(header);
 
   if (entry.verdict === "ready") {
-    cut.append(node("p", "clip-time", `${time(entry.start_ms)}–${time(entry.end_ms)} in source`));
+    if (!blind) cut.append(node("p", "clip-time", `${time(entry.start_ms)}–${time(entry.end_ms)} in source`));
     if (entry.clip) {
       cut.append(player(entry.clip, `${label} video`, entry.captions));
     } else {
@@ -290,8 +300,10 @@ function initialize() {
     document.querySelector(".intro p").textContent = "Watch each anonymous clip and decide whether its start and end are ready to publish.";
   }
   const picker = byId("window-picker");
-  for (const window of data.windows) {
-    const option = node("option", "", `${window.source_id} · ${time(window.start_ms)}–${time(window.end_ms)}`);
+  for (const [index, window] of orderedWindows.entries()) {
+    const title = blindSession ? `Moment ${index + 1} of ${orderedWindows.length}` :
+      `${window.source_id} · ${time(window.start_ms)}–${time(window.end_ms)}`;
+    const option = node("option", "", title);
     option.value = window.id;
     picker.append(option);
   }
@@ -301,7 +313,7 @@ function initialize() {
   }
   byId("scope").textContent = `${data.selection} from scripted Russian co-op sessions. Each method nominates up to three clips per source.`;
   if (!blindSession && data.walkthrough) {
-    const link = node("a", "", "Watch both cuts back to back");
+    const link = node("a", "", "Watch the comparison video");
     link.href = data.walkthrough;
     byId("scope").append(document.createTextNode(" "), link);
   }

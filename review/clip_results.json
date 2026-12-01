@@ -44,6 +44,26 @@
       "accepted_at_k": null,
       "acceptance_per_top_k_slot": null,
       "mean_accepted_per_source": null
+    },
+    "qwen": {
+      "prediction_counts": {
+        "reject": 15
+      },
+      "per_source": {
+        "synthetic_coop_03": {
+          "selected": 0,
+          "reviewed": 0,
+          "accepted": 0
+        }
+      },
+      "valid_prediction_rate": 1.0,
+      "selected": 0,
+      "reviewed": 0,
+      "accepted": 0,
+      "review_complete": true,
+      "accepted_at_k": null,
+      "acceptance_per_top_k_slot": 0.0,
+      "mean_accepted_per_source": 0.0
     }
   },
   "edit_reasons_unique_rejected_clips": {}

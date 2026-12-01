@@ -1,6 +1,6 @@
 # Co-op Clip Editor
 
-[Watch and compare the clips](https://yafufig.github.io/coop-clip-editor/demo/) · [Evaluation results](review/reference_results.json) · [Reviewer instructions](review/README.md)
+[Watch and compare the clips](https://yafufig.github.io/coop-clip-editor/demo/) · [48-second walkthrough](https://yafufig.github.io/coop-clip-editor/demo/walkthrough.mp4) · [Evaluation results](review/reference_results.json) · [Reviewer instructions](review/README.md)
 
 A Russian-speaking co-op editor gets up to three 15–30 second clips per recording. Each proposed cut should establish the players' intention and show the outcome. The demo plays actual exported cuts, shows the surrounding window and supports blind ratings. Playback requires no API key.
 
@@ -15,7 +15,11 @@ The pilot contains 28 scripted episodes across three rendered sessions (28 minut
 
 Boundary errors above use the same three positives recovered by both runs. The indexed markers are text supplied to the model. The tokenizer and model weights are frozen. [Paired timing results](platform/timing-results.json)
 
-The audio baseline picks the highest-energy interval. The prompted GPT-6.1-Terra run sees only the storyboard and transcript. On the eight labelled test windows it got 6/8 verdicts right, including two of the four positive clips, with zero false positives. Loudness recovered all four positives and also accepted all four negatives. Both have a ready-class F1 of 0.667. The human endpoint counts picks accepted without timing edits out of three slots per test recording. Independent editor votes are pending. [Reference chart](review/reference_results.svg) · [Human score status](review/clip_results.json)
+The audio baseline picks the highest-energy interval. The prompted GPT-6.1-Terra run sees only the storyboard and transcript. On the eight labelled test windows it got 6/8 verdicts right, including two of the four positive clips, with zero false positives. Loudness recovered all four positives and also accepted all four negatives. Both have a ready-class F1 of 0.667. Local Qwen3.5-4B in Q4_K_M quantization rejected all 15 test candidates, including the four labelled positives. Its test verdict accuracy was 4/8 and it offered zero clips. [Local model and inference settings](platform/qwen-run.md)
+
+With a uniform grey image replacing the six frames and the same transcripts, GPT-6.1-Terra rejected all eight labelled windows. Its real-frame run correctly recovered two additional positives. The evidence comes from one scripted session. [Matched visual ablation](platform/gpt-vision-results.json)
+
+The human endpoint counts picks accepted without timing edits out of three slots per test recording. Independent editor votes are pending. [Reference chart](review/reference_results.svg) · [Human score status](review/clip_results.json)
 
 ## Data and Adaption
 
@@ -31,7 +35,8 @@ Python 3, Pillow, FFmpeg and ffprobe suffice for preparing boards, computing the
 python3 prepare.py prepare
 python3 evaluate.py split
 python3 evaluate.py loudness
-python3 evaluate.py score-reference --methods loudness base-vlm
+python3 evaluate.py score-reference --methods loudness base-vlm qwen
+python3 evaluate.py prepare-review --methods loudness base-vlm qwen
 python3 demo.py
 python3 -m http.server 8000
 ```
